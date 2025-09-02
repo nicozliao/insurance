@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Insurance Guides — Understand, Compare, Choose</title>
+  <meta name="description" content="Clear, human guides that help you choose the right insurance. Compare coverages and avoid traps." />
+  <meta property="og:title" content="Smart Insurance Guides — Understand, Compare, Choose" />
+  <meta property="og:description" content="Clear, human guides that help you choose the right insurance." />
+  <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --card: #0b1220;
+      --text: #e5e7eb;
+      --muted: #c7d2fe;
+      --accent: #34d399;
+      --accent-2:#60a5fa;
+      --ring: rgba(52,211,153,.4);
+      --shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.04);
+      --radius: 20px;
+      --radius-sm: 14px;
+      --maxw: 1150px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f8fafc;
+        --bg-soft: #ffffff;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #059669;
+        --accent-2:#2563eb;
+        --ring: rgba(37,99,235,.25);
+        --shadow: 0 10px 30px rgba(2,6,23,.08), 0 1px 0 rgba(2,6,23,.05);
+      }
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,Helvetica,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(99,102,241,.20), transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, rgba(56,189,248,.18), transparent 60%),
+        radial-gradient(800px 500px at 50% 120%, rgba(52,211,153,.22), transparent 60%),
+        var(--bg);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+    a{color:var(--accent-2); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--maxw); margin-inline:auto; padding:28px; }
+    .pill{
+      display:inline-flex; gap:.5rem; align-items:center;
+      font-size:.85rem; padding:.35rem .7rem; border-radius:999px;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0)) ;
+      border:1px solid rgba(255,255,255,.08);
+      color:var(--muted);
+    }
+    .btn{
+      appearance:none; border:0; cursor:pointer;
+      padding:14px 18px; border-radius:14px; font-weight:700; letter-spacing:.2px;
+      background: linear-gradient(180deg, var(--accent), #16a34a);
+      color:white; box-shadow: 0 10px 20px rgba(5,150,105,.35);
+      transition: transform .08s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn:hover{ transform:translateY(-1px); filter:saturate(1.08) }
+    .btn:active{ transform:translateY(0) scale(.99) }
+    .btn.alt{
+      background: linear-gradient(180deg, var(--accent-2), #1d4ed8);
+      box-shadow: 0 10px 20px rgba(29,78,216,.35);
+    }
+    .ghost{
+      background:transparent; border:1px solid rgba(255,255,255,.12);
+      color:var(--text); box-shadow:none;
+    }
+    .ghost:hover{background:rgba(255,255,255,.06)}
+    .row{display:grid; gap:24px}
+    @media (min-width:900px){ .row-2{grid-template-columns:1.1fr .9fr} .row-3{grid-template-columns:repeat(3,1fr)} }
+    section{margin-block:56px}
+    h1,h2,h3{line-height:1.2; margin:0 0 12px}
+    h1{font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing:-.02em}
+    h2{font-size: clamp(1.4rem, 2.2vw, 1.8rem)}
+    h3{font
