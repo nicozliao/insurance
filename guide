@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Insurance Guides — Understand, Compare, Choose</title>
+  <meta name="description" content="Clear, human guides that help you choose the right insurance. Compare coverages and avoid traps." />
+  <meta property="og:title" content="Smart Insurance Guides — Understand, Compare, Choose" />
+  <meta property="og:description" content="Clear, human guides that help you choose the right insurance." />
+  <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --card: #0b1220;
+      --text: #e5e7eb;
+      --muted: #c7d2fe;
+      --accent: #34d399;
+      --accent-2:#60a5fa;
+      --ring: rgba(52,211,153,.4);
+      --shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.04);
+      --radius: 20px;
+      --radius-sm: 14px;
+      --maxw: 1150px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f8fafc;
+        --bg-soft: #ffffff;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #059669;
+        --accent-2:#2563eb;
+        --ring: rgba(37,99,235,.25);
+        --shadow: 0 10px 30px rgba(2,6,23,.08), 0 1px 0 rgba(2,6,23,.05);
+      }
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,Helvetica,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(99,102,241,.20), transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, rgba(56,189,248,.18), transparent 60%),
+        radial-gradient(800px 500px at 50% 120%, rgba(52,211,153,.22), transparent 60%),
+        var(--bg);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+    a{color:var(--accent-2); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--maxw); margin-inline:auto; padding:28px; }
+    .pill{
+      display:inline-flex; gap:.5rem; align-items:center;
+      font-size:.85rem; padding:.35rem .7rem; border-radius:999px;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0)) ;
+      border:1px solid rgba(255,255,255,.08);
+      color:var(--muted);
+    }
+    .btn{
+      appearance:none; border:0; cursor:pointer;
+      padding:14px 18px; border-radius:14px; font-weight:700; letter-spacing:.2px;
+      background: linear-gradient(180deg, var(--accent), #16a34a);
+      color:white; box-shadow: 0 10px 20px rgba(5,150,105,.35);
+      transition: transform .08s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn:hover{ transform:translateY(-1px); filter:saturate(1.08) }
+    .btn:active{ transform:translateY(0) scale(.99) }
+    .btn.alt{
+      background: linear-gradient(180deg, var(--accent-2), #1d4ed8);
+      box-shadow: 0 10px 20px rgba(29,78,216,.35);
+    }
+    .ghost{
+      background:transparent; border:1px solid rgba(255,255,255,.12);
+      color:var(--text); box-shadow:none;
+    }
+    .ghost:hover{background:rgba(255,255,255,.06)}
+    .row{display:grid; gap:24px}
+    @media (min-width:900px){ .row-2{grid-template-columns:1.1fr .9fr} .row-3{grid-template-columns:repeat(3,1fr)} }
+    section{margin-block:56px}
+    h1,h2,h3{line-height:1.2; margin:0 0 12px}
+    h1{font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing:-.02em}
+    h2{font-size: clamp(1.4rem, 2.2vw, 1.8rem)}
+    h3{font-size:1.1rem; color:var(--muted); text-transform:uppercase; letter-spacing:.12em}
+    p{margin: 10px 0 0}
+
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0; position:sticky; top:0; z-index:50;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), transparent);
+      backdrop-filter: blur(6px);
+    }
+    .brand{display:flex; gap:.75rem; align-items:center; font-weight:800; letter-spacing:.3px}
+    .logo{
+      width:36px; height:36px; border-radius:10px; display:grid; place-items:center;
+      background: conic-gradient(from 210deg, #34d399, #60a5fa, #a78bfa, #34d399);
+      box-shadow:var(--shadow)
+    }
+    .logo svg{filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+    .nav a{margin-left:14px; font-weight:600; opacity:.9}
+    .nav a:hover{opacity:1}
+
+    .hero{
+      display:grid; gap:28px; align-items:center;
+      grid-template-columns: 1.2fr .8fr;
+    }
+    @media (max-width:900px){ .hero{grid-template-columns:1fr} }
+    .hero-card{
+      padding:28px; border-radius:var(--radius); background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0));
+      border:1px solid rgba(255,255,255,.12); box-shadow:var(--shadow)
+    }
+    .hero-visual{
+      position:relative; min-height:260px; border-radius:var(--radius);
+      background: radial-gradient(120% 120% at 80% 20%, rgba(96,165,250,.25), transparent 60%),
+                  linear-gradient(160deg, rgba(52,211,153,.22), rgba(96,165,250,.12) 50%, transparent);
+      border:1px solid rgba(255,255,255,.12); box-shadow:var(--shadow); overflow:hidden;
+    }
+    .visual-shield{
+      position:absolute; inset:auto; left:8%; bottom:-8%;
+      width:85%; max-width:480px; aspect-ratio:1 / 1.15;
+      background: radial-gradient(140% 120% at 50% 10%, rgba(255,255,255,.35), rgba(255,255,255,.1) 50%, transparent),
+                  conic-gradient(from -40deg, rgba(52,211,153,.35), rgba(99,102,241,.25), rgba(56,189,248,.35), rgba(52,211,153,.35));
+      clip-path: path("M 50 0 Q 100 30 100 85 Q 50 100 0 85 Q 0 30 50 0 Z");
+      filter: drop-shadow(0 40px 50px rgba(0,0,0,.25));
+      border:1px solid rgba(255,255,255,.22);
+    }
+    .tick{
+      display:inline-flex; align-items:center; gap:10px; padding:8px 12px; border:1px solid rgba(255,255,255,.12);
+      border-radius:999px; background:rgba(255,255,255,.04); margin-right:10px; margin-top:8px; font-weight:600
+    }
+
+    .card{
+      padding:20px; border-radius:var(--radius-sm);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0));
+      border:1px solid rgba(255,255,255,.12); box-shadow:var(--shadow)
+    }
+    .card h4{ font-size:1.05rem; margin:0 0 6px }
+    .meta{ color:var(--muted); font-size:.95rem }
+    .list{margin:10px 0 0; padding-left:1rem}
+    .list li{ margin:.35rem 0 }
+
+    .table{
+      width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border-radius:16px;
+      border:1px solid rgba(255,255,255,.12); box-shadow:var(--shadow)
+    }
+    .table th, .table td{ padding:14px; text-align:left; vertical-align:top }
+    .table thead th{
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0));
+      font-size:.92rem; color:var(--muted)
+    }
+    .table tbody tr:nth-child(even) td{ background:rgba(255,255,255,.03) }
+
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+  </style>
+</head>
+<body>
+  <header class="container nav" role="banner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <!-- Shield + leaf -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+          <path d="M12 2l7 3v5c0 5.25-3.25 9.83-7 11-3.75-1.17-7-5.75-7-11V5l7-3z" opacity=".92"/>
+          <path d="M8 13c3.5-.5 6-3.5 7.5-7 .5 2.5.2 7.5-4.5 10.5" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span>BrightOak Insurance</span>
+    </div>
+    <nav aria-label="Primary">
+      <a href="#guides">Guides</a>
+      <a href="#compare">Compare</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main class="container" role="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-card">
+        <span class="pill" aria-hidden="true">No jargon. No stress.</span>
+        <h1 id="hero-title">Choose the right insurance without the headache</h1>
+        <p style="margin-top:10px; font-size:1.05rem; color:var(--muted)">
+          I’m an insurance agent. These are the simple, human guides I use every day to help families and small businesses
+          protect what matters—without overpaying.
+        </p>
+        <div style="margin-top:14px">
+          <span class="tick">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Plain-English breakdowns
+          </span>
+          <span class="tick">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            What to buy (and skip)
+          </span>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:18px">
+          <a class="btn alt" href="#guides">Start reading</a>
+          <a class="btn ghost" href="#faq">See FAQs</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-shield"></div>
+      </div>
+    </section>
+
+    <!-- GUIDES -->
+    <section id="guides" aria-labelledby="guides-title">
+      <h3 id="guides-title">Quick Guides</h3>
+      <h2>Start with the essentials</h2>
+      <div class="row row-3" style="margin-top:14px">
+        <article class="card">
+          <h4>1) Health insurance: pick a plan that fits your care style</h4>
+          <p class="meta">Goal: balance <strong>monthly cost</strong> vs <strong>worst-case bills</strong>.</p>
+          <ul class="list">
+            <li><strong>HMO vs PPO:</strong> HMO = cheaper, narrow network; PPO = pricier, more choice/out-of-network.</li>
+            <li><strong>Deductible:</strong> what you pay before the plan helps. Higher deductible → lower premium.</li>
+            <li><strong>Max out-of-pocket:</strong> your absolute worst-case for the year. Prioritize this number.</li>
+            <li><strong>Tip:</strong> Add your regular meds + doctor visits and compare total yearly cost, not just premiums.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h4>2) Life insurance: buy time, not bells & whistles</h4>
+          <p class="meta">For most, <strong>level term</strong> is the sweet spot.</p>
+          <ul class="list">
+            <li><strong>How much?</strong> 10–15× annual income or debts + future goals (e.g., college) − current assets.</li>
+            <li><strong>How long?</strong> Match major obligations (20–30 years covers mortgage + kids at home).</li>
+            <li><strong>Skip riders</strong> you don't understand. Add only if a real need exists (e.g., waiver of premium).</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h4>3) Auto insurance: cover the big stuff, set a sane deductible</h4>
+          <p class="meta">Liability protects <em>your future</em>; comp/collision protects <em>your car</em>.</p>
+          <ul class="list">
+            <li><strong>Liability limits:</strong> Aim high (e.g., 100/300/100 or a single $300k+).</li>
+            <li><strong>Deductible:</strong> $500–$1,000 saves premium but keep enough emergency cash.</li>
+            <li><strong>When to drop comp/collision?</strong> If annual cost &gt; 10% of car value and you can self-insure.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="row row-3" style="margin-top:18px">
+        <article class="card">
+          <h4>4) Home/Renters: inventory & water are your best friends</h4>
+          <ul class="list">
+            <li><strong>Rebuild value:</strong> Insure for replacement cost, not market price.</li>
+            <li><strong>Water backup/flood:</strong> Standard policies usually exclude these—add if risk exists.</li>
+            <li><strong>Take a 30-min video</strong> of your stuff. Email it to yourself for easy proof.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h4>5) Travel insurance: protect prepaid, not souvenirs</h4>
+          <ul class="list">
+            <li><strong>Buy window:</strong> Within 7–14 days of first trip payment for pre-existing condition waivers.</li>
+            <li><strong>Coverage focus:</strong> trip cancellation, medical, and evacuation; baggage is secondary.</li>
+            <li><strong>Annual vs per-trip:</strong> Frequent travelers often save with annual plans.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h4>6) Income/CI: your paycheck is your #1 asset</h4>
+          <ul class="list">
+            <li><strong>Disability insurance:</strong> Own-occupation definitions are stronger; target 60–70% income.</li>
+            <li><strong>Critical illness:</strong> Lump sum can bridge deductibles and time off work.</li>
+            <li><strong>Waiting periods:</strong> Longer elimination = cheaper, but ensure your savings cover the gap.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section id="compare" aria-labelledby="compare-title">
+      <h3 id="compare-title">Compare</h3>
+      <h2>What to buy, keep, or skip</h2>
+      <div style="overflow-x:auto; margin-top:12px">
+        <table class="table" role="table" aria-label="Coverage comparison">
+          <thead>
+            <tr>
+              <th>Insurance</th>
+              <th>Buy/Keep</th>
+              <th>Often Skip</th>
+              <th>Key Gotcha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Health</td>
+              <td>Plan with affordable <em>max out-of-pocket</em></td>
+              <td>Brand-name plans with identical networks</td>
+              <td>Out-of-network &amp; prior authorization rules</td>
+            </tr>
+            <tr>
+              <td>Life</td>
+              <td>Level term, 20–30 yrs</td>
+              <td>Costly cash-value unless you’ve maxed retirement &amp; need it</td>
+              <td>Smoker rates &amp; risky hobbies</td>
+            </tr>
+            <tr>
+              <td>Auto</td>
+              <td>High liability limits; uninsured motorist</td>
+              <td>Low deductibles if you have savings</td>
+              <td>Rental/roadside already on your credit card?</td>
+            </tr>
+            <tr>
+              <td>Home/Renters</td>
+              <td>Replacement cost; water backup if applicable</td>
+              <td>Small scheduled items you can self-insure</td>
+              <td>Separate flood/earthquake policies</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-title">
+      <h3 id="faq-title">FAQ</h3>
+      <h2>Quick answers</h2>
+      <div class="row">
+        <details class="card">
+          <summary><strong>How do I avoid overpaying?</strong></summary>
+          <p>Quote with at least three carriers, keep deductibles consistent, and compare <em>total yearly cost</em> (premiums + expected out-of-pocket), not just the monthly price.</p>
+        </details>
+        <details class="card">
+          <summary><strong>When should I bundle?</strong></summary>
+          <p>Bundling home + auto is great if the combined price really drops (10–20%). If a carrier is weak for one line, split them.</p>
+        </details>
+        <details class="card">
+          <summary><strong>Do I need an umbrella policy?</strong></summary>
+          <p>If your net worth or future income exceeds your auto/home liability limits, a $1–2M umbrella can be cheap extra protection.</p>
+        </details>
+      </div>
+      <p class="privacy" style="margin-top:10px">General education only. For personal advice, speak with a licensed advisor in your state/country.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="container" style="margin-top:40px">
+      <div class="row row-2">
+        <div class="card">
+          <strong>BrightOak Insurance LLC</strong>
+          <p class="privacy">Licensed in multiple states. <br />123 Oak Street, Anywhere, USA</p>
+          <p class="privacy">© <span id="year"></span> BrightOak Insurance. All rights reserved.</p>
+        </div>
+        <div class="card" id="privacy-policy">
+          <strong>Privacy Notice</strong>
+          <p class="privacy">We value your privacy and do not sell personal data. Contact us to learn more about our data practices.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"BrightOak Insurance",
+    "url":"https://example.com",
+    "logo":"https://example.com/logo.png",
+    "founder": {"@type":"Person","name":"Insurance Agent"},
+    "brand": {"@type":"Brand","name":"BrightOak"}
+  }
+  </script>
+</body>
+</html>
